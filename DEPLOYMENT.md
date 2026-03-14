@@ -67,7 +67,7 @@ vercel env add MASTER_KEK
 1. https://vercel.com/dashboard
 2. 프로젝트 선택 → **Settings** → **Environment Variables**
 3. 다음 변수들 추가:
-   - `NEXT_PUBLIC_SUPABASE_URL`: `https://zdpehfjfqrvfmkpnyzbz.supabase.co`
+   - `NEXT_PUBLIC_SUPABASE_URL`: (Supabase 프로젝트 URL)
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: (Supabase anon key)
    - `SUPABASE_SERVICE_ROLE_KEY`: (Supabase service role key)
    - `MASTER_KEK`: (암호화 마스터 키)

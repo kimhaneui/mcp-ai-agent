@@ -114,8 +114,9 @@ export default function AddConnectionModal({
               ))
             )}
           </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+        ) : selectedService.authType === 'oauth' ? (
+          <div className="space-y-4">
+            {/* OAuth 간편 연결 */}
             <div className="flex items-center gap-2 rounded-md bg-zinc-50 px-3 py-2 dark:bg-zinc-800">
               <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
                 {locale === 'ko' ? selectedService.nameKo : selectedService.name}
@@ -130,6 +131,111 @@ export default function AddConnectionModal({
               >
                 {tCommon('back')}
               </button>
+            </div>
+
+            <div className="rounded-lg border border-green-200 bg-green-50 p-4 dark:border-green-900 dark:bg-green-900/20">
+              <div className="mb-3 flex items-center gap-2">
+                <svg className="h-5 w-5 text-green-600 dark:text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <h3 className="text-sm font-semibold text-green-900 dark:text-green-300">
+                  {locale === 'ko' ? '클릭 한 번으로 간편 연결' : 'Easy One-Click Connect'}
+                </h3>
+              </div>
+              <p className="mb-4 text-xs text-green-800 dark:text-green-400">
+                {locale === 'ko'
+                  ? '복잡한 API 키 입력 없이 클릭만으로 연결할 수 있습니다. 권한 승인 페이지로 이동합니다.'
+                  : 'Connect without complex API keys. Just click to authorize permissions.'}
+              </p>
+
+              <button
+                type="button"
+                onClick={() => {
+                  alert(locale === 'ko'
+                    ? `${selectedService.nameKo} OAuth 연결 기능은 현재 준비 중입니다.\n\n현재는 수동으로 연결해주세요:\n1. "${locale === 'ko' ? 'API 키 생성' : 'Create API Key'}" 버튼 클릭\n2. 인증 정보 복사\n3. 다시 돌아와서 입력`
+                    : `${selectedService.name} OAuth connection is coming soon.\n\nFor now, please connect manually:\n1. Click "Create API Key"\n2. Copy credentials\n3. Come back and enter them`
+                  );
+                }}
+                className="w-full rounded-md bg-green-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-green-700"
+              >
+                {locale === 'ko' ? `${selectedService.nameKo}으로 연결 (준비 중)` : `Connect with ${selectedService.name} (Coming Soon)`}
+              </button>
+
+              <div className="mt-3 pt-3 border-t border-green-300 dark:border-green-800">
+                <p className="mb-2 text-xs font-medium text-green-900 dark:text-green-300">
+                  {locale === 'ko' ? '지금 바로 연결하시려면:' : 'Connect now:'}
+                </p>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => window.open(selectedService.apiKeyUrl, '_blank')}
+                    className="flex-1 rounded-md bg-white border border-green-300 px-3 py-1.5 text-xs font-medium text-green-700 transition-colors hover:bg-green-50 dark:bg-zinc-900 dark:border-green-700 dark:text-green-300 dark:hover:bg-green-900/30"
+                  >
+                    {locale === 'ko' ? 'API 키 생성' : 'Create API Key'}
+                  </button>
+                  {selectedService.docsUrl && (
+                    <button
+                      type="button"
+                      onClick={() => window.open(selectedService.docsUrl, '_blank')}
+                      className="rounded-md border border-green-300 px-3 py-1.5 text-xs font-medium text-green-700 transition-colors hover:bg-green-50 dark:border-green-700 dark:text-green-300 dark:hover:bg-green-900/30"
+                    >
+                      {locale === 'ko' ? '문서' : 'Docs'}
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleClose}
+              className="w-full rounded-md border border-zinc-300 px-4 py-2 text-sm transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800"
+            >
+              {tCommon('cancel')}
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {/* API Key 수동 입력 */}
+            <div className="flex items-center gap-2 rounded-md bg-zinc-50 px-3 py-2 dark:bg-zinc-800">
+              <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                {locale === 'ko' ? selectedService.nameKo : selectedService.name}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedService(null);
+                  setFormData({});
+                }}
+                className="ml-auto text-xs text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300"
+              >
+                {tCommon('back')}
+              </button>
+            </div>
+
+            {/* API Key Generation Helper */}
+            <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 dark:border-blue-900 dark:bg-blue-900/20">
+              <p className="mb-2 text-xs font-medium text-blue-900 dark:text-blue-300">
+                {locale === 'ko' ? '🔑 API 키가 필요하신가요?' : '🔑 Need an API key?'}
+              </p>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => window.open(selectedService.apiKeyUrl, '_blank')}
+                  className="flex-1 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-blue-700"
+                >
+                  {locale === 'ko' ? 'API 키 생성하기' : 'Create API Key'}
+                </button>
+                {selectedService.docsUrl && (
+                  <button
+                    type="button"
+                    onClick={() => window.open(selectedService.docsUrl, '_blank')}
+                    className="rounded-md border border-blue-300 px-3 py-1.5 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-100 dark:border-blue-700 dark:text-blue-300 dark:hover:bg-blue-900/30"
+                  >
+                    {locale === 'ko' ? '문서' : 'Docs'}
+                  </button>
+                )}
+              </div>
             </div>
 
             {selectedService.fields.map((field) => (

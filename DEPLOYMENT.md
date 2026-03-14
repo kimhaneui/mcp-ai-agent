@@ -113,10 +113,10 @@ git push -u origin main
 **Environment Variables** 섹션에서 추가:
 
 ```
-NEXT_PUBLIC_SUPABASE_URL=https://zdpehfjfqrvfmkpnyzbz.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-MASTER_KEK=ea9ddae8872dabf79c21b1a7ea7c14ab35e66849749f8a095dcfaa39c90c6010
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key-here
+MASTER_KEK=your-64-char-hex-string-here
 ```
 
 ⚠️ **보안 주의**:

@@ -7,7 +7,7 @@
 ## 🔐 Supabase OAuth 설정
 
 ### 1. Supabase Dashboard 접속
-https://supabase.com/dashboard/project/zdpehfjfqrvfmkpnyzbz
+https://supabase.com/dashboard/project/YOUR_PROJECT_ID
 
 ### 2. Authentication → Providers 메뉴 선택
 좌측 메뉴에서 **Authentication** → **Providers** 클릭
@@ -72,7 +72,7 @@ https://your-app.vercel.app/auth/callback
 
 ```
 # Supabase Dashboard → Authentication → Providers → GitHub에서 확인
-https://zdpehfjfqrvfmkpnyzbz.supabase.co/auth/v1/callback
+https://YOUR_PROJECT_ID.supabase.co/auth/v1/callback
 ```
 
 ⚠️ **주의**: 이 URL은 Supabase가 제공하는 URL입니다. `localhost` 또는 Vercel URL이 아닙니다!
